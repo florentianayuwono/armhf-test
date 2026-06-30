@@ -1,0 +1,23 @@
+name: armhf-smoke
+
+# Manually dispatch this against the self-hosted armhf runner to validate
+# canonical/github-actions-runner#155 end-to-end.
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: [self-hosted, ARM]
+    steps:
+      - name: Report architecture
+        run: |
+          echo "runner.arch = ${{ runner.arch }}"   # expect: ARM
+          echo "runner.os   = ${{ runner.os }}"     # expect: Linux
+          echo "uname -m    = $(uname -m)"          # aarch64 (host kernel) is fine
+          echo "dpkg arch   = $(dpkg --print-architecture 2>/dev/null || echo n/a)"  # expect: armhf
+
+      - name: Checkout (exercises node armv7l runtime)
+        uses: actions/checkout@v4
+
+      - name: Node version
+        run: node --version
