@@ -16,8 +16,11 @@ jobs:
           echo "uname -m    = $(uname -m)"          # aarch64 (host kernel) is fine
           echo "dpkg arch   = $(dpkg --print-architecture 2>/dev/null || echo n/a)"  # expect: armhf
 
-      - name: Checkout (exercises node armv7l runtime)
+      - name: Checkout (exercises node20 armv7l runtime)
         uses: actions/checkout@v4
 
-      - name: Node version
-        run: node --version
+      # The definitive PR #155 check: this local action declares using:node24.
+      # On arm32 the runner substitutes node24 -> (stock: node20 | patched: node22).
+      # It prints process.version and fails unless it ran on Node.js 22.
+      - name: node24-targeted action runs on Node.js 22
+        uses: ./.github/actions/node24check

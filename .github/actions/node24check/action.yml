@@ -1,0 +1,10 @@
+name: node24check
+description: >-
+  A JavaScript action that declares the node24 runtime. On a Linux arm32
+  runner the runner substitutes an alternative node for node24. With the
+  stock runner that substitution is node20; with canonical/github-actions-runner#155
+  patched runner it is node22. The action prints process.version so the
+  actual runtime is observable in the job log.
+runs:
+  using: node24
+  main: index.js
